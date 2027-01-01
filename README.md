@@ -1,6 +1,12 @@
-"Commence tard : 1er janvier mais ce b‚cile a oubli‚ de faire le truc, b‚cile
+"Commence tard : 1er janvier mais ce bâ€šcile a oubliâ€š de faire le truc, bâ€šcile
 
-Donc en gros, il y a la nuit du Nouvel An, on enchaŒne sur la tempˆte Eric (bien) et y a full max prb.
+Donc en gros, il y a la nuit du Nouvel An, on enchaÅ’ne sur la tempË†te Eric (bien) et y a full max prb.
 
-On remercie b‚cile pour son imb‚cilit‚."
+On remercie bâ€šcile pour son imbâ€šcilitâ€š."
 
+
+
+Shit is now public : SHIT !
+
+
+(oh wait, ce commit fait passer ce fichier de windows-1252 Ã  UTF-8 !)
