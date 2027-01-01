@@ -30,7 +30,10 @@ def main() -> None:
 
     response = requests.get(
         API_URL,
-        headers={"apikey": api_key},
+        headers={
+            "apikey": api_key,
+            "User-Agent":"Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.10136"
+        },
         timeout=30,
     )
     response.raise_for_status()
