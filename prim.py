@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Fetch current IDFM disruptions and save the JSON response."""
 
+from datetime import datetime
 import json
 import os
+import time
 from pathlib import Path
 
 import requests
@@ -15,7 +17,6 @@ API_URL = (
 )
 SCRIPT_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = SCRIPT_DIR / "results"
-OUTPUT_FILE = RESULTS_DIR / "current_disruptions.json"
 
 
 def main() -> None:
@@ -35,12 +36,24 @@ def main() -> None:
     response.raise_for_status()
     payload = response.json()
 
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True) # remove it later
-    with OUTPUT_FILE.open("w", encoding="utf-8") as output:
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    while True:
+        filename = datetime.now().astimezone().strftime(
+            "disrup%Y-%m-%d-%H-%M-%S.json"
+        )
+        output_file = RESULTS_DIR / filename
+        try:
+            output = output_file.open("x", encoding="utf-8")
+            break
+        except FileExistsError:
+            time.sleep(0.01)
+            continue
+
+    with output:
         json.dump(payload, output, ensure_ascii=False, indent=2)
         output.write("\n")
 
-    print(f"Disruptions saved to {OUTPUT_FILE}")
+    print(f"Disruptions saved to {output_file}")
 
 
 if __name__ == "__main__":
