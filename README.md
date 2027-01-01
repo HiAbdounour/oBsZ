@@ -8,5 +8,7 @@ On remercie b‚cile pour son imb‚cilit‚."
 
 Shit is now public : SHIT !
 
+les heures sont UTC (nous on est UTC+1) ???
+
 
 (oh wait, ce commit fait passer ce fichier de windows-1252 à UTF-8 !)
