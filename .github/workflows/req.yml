@@ -30,7 +30,7 @@ jobs:
       - name: Fetch disruptions
         run: python prim.py
         env:
-          APIKEY: ${{ secrets.PRIM_APIKEY }}
+          APIKEY: ${{ secrets.APIKEY }}
 
       - name: Commit result
         run: |
